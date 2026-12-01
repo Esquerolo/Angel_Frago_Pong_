@@ -12,6 +12,16 @@ public class PlayerController : MonoBehaviour
     public GameObject ball;
 
     public float IAFollowTolerance;
+    public bool jugador2;
+
+    void Start()
+    {
+        if (jugador2 == true)
+        {
+            IA = Screen_Controller.unJugador;
+        }
+    }
+
     void Update()
     {
         if (IA == false)

@@ -14,6 +14,7 @@ public class Game_Manager : MonoBehaviour
     public AudioSource _AudioSource;
     public TMP_Text textomarcador;
     public GameObject winPanel;
+    public TMP_Text resultado;
 
     // Start is called before the first frame update
     void Start()
@@ -25,20 +26,24 @@ public class Game_Manager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        textomarcador.text = marcador;
-        textomarcador.text = puntosJugador1 + "|" + puntosJugador2;
-        if (puntosJugador1 == 5 || puntosJugador2 == 5)
-        {
-            SceneManager.LoadScene(0);
-        }
-
+        textomarcador.text = puntosJugador1 + " | " + puntosJugador2;
     }
     public void UpdatePointsText()
     {
-        marcador = puntosJugador1 + "/" + puntosJugador2;
+        marcador = puntosJugador1 + " | " + puntosJugador2;
         textomarcador.text = marcador;
+
         if (puntosJugador1 >= 5 || puntosJugador2 >= 5)
         {
+            if (puntosJugador1 >= 5)
+            {
+                resultado.text = "YOU WIN!";
+            }
+            else
+            {
+                resultado.text = "YOU LOSE!";
+            }
+
             _AudioSource.clip = WinSound;
             winPanel.SetActive(true);
             Time.timeScale = 0f;
@@ -47,8 +52,8 @@ public class Game_Manager : MonoBehaviour
         {
             _AudioSource.clip = pointsScoredSound;
         }
+
         _AudioSource.Play();
-       
     }
 }
 

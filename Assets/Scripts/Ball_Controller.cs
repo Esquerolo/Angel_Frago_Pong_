@@ -11,7 +11,7 @@ public class BallController : MonoBehaviour
 
     AudioSource _audioSource;
     Rigidbody2D _rb;
-    ParticleSystem _particleSystem;
+    
     float _lastHorizontalDirection = 1f;
 
     public float timeAlive = 0f;
@@ -20,7 +20,7 @@ public class BallController : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody2D>();
         _audioSource = GetComponent<AudioSource>();
-        _particleSystem = GetComponent<ParticleSystem>();
+        
         initialVelocity = ballVelocity;
         LaunchBall(0);
     }
@@ -29,7 +29,8 @@ public class BallController : MonoBehaviour
         if (timeAlive > 2f && velocityMulty < 2f)
         {
             velocityMulty += 0.25f;
-            ballVelocity *= velocityMulty;
+            ballVelocity = initialVelocity * velocityMulty;
+            _rb.velocity = _rb.velocity.normalized * ballVelocity;
             timeAlive = 0f;
         }
         else
@@ -106,6 +107,6 @@ public class BallController : MonoBehaviour
         }
         _audioSource.pitch = Random.Range(0.8f, 1.2f);
         _audioSource.Play();
-        _particleSystem.Play();
+        
     }
 }
